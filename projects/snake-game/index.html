@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Snake Game</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="game-card">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">Arcade mini</p>
+            <h1>Snake Game</h1>
+            <p class="subtitle">Eat food, grow longer, and try not to bonk into anything.</p>
+          </div>
+          <button id="themeButton" class="ghost-button" type="button" aria-label="Toggle glow mode">
+            Glow
+          </button>
+        </header>
+
+        <section class="hud" aria-label="Score panel">
+          <article class="stat-pill">
+            <span class="stat-label">Score</span>
+            <strong id="score">0</strong>
+          </article>
+          <article class="stat-pill">
+            <span class="stat-label">Best</span>
+            <strong id="bestScore">0</strong>
+          </article>
+          <article class="stat-pill stat-pill--wide">
+            <span class="stat-label">Speed</span>
+            <div class="speed-controls">
+              <button class="speed-button is-active" data-speed="normal" type="button">Normal</button>
+              <button class="speed-button" data-speed="fast" type="button">Fast</button>
+            </div>
+          </article>
+        </section>
+
+        <section class="board-wrap">
+          <canvas id="gameCanvas" width="420" height="420" aria-label="Snake game board"></canvas>
+          <div id="overlay" class="overlay is-visible" role="dialog" aria-live="polite">
+            <div class="overlay-card">
+              <p id="overlayBadge" class="overlay-badge">Ready?</p>
+              <h2 id="overlayTitle">Tap start to play</h2>
+              <p id="overlayText">Use arrow keys, WASD, or the touch controls below.</p>
+              <div class="overlay-actions">
+                <button id="primaryAction" class="primary-button" type="button">Start game</button>
+                <button id="secondaryAction" class="secondary-button" type="button">Pause</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="controls-panel">
+          <div class="meta-row">
+            <p id="statusText" class="status-text">Status: waiting to start</p>
+            <button id="pauseButton" class="secondary-button" type="button">Pause</button>
+          </div>
+
+          <div class="touch-controls" aria-label="Touch controls">
+            <button class="control-button control-up" data-direction="up" type="button" aria-label="Move up">↑</button>
+            <button class="control-button control-left" data-direction="left" type="button" aria-label="Move left">←</button>
+            <button class="control-button control-right" data-direction="right" type="button" aria-label="Move right">→</button>
+            <button class="control-button control-down" data-direction="down" type="button" aria-label="Move down">↓</button>
+          </div>
+
+          <p class="hint-text">Desktop: Arrow keys / WASD · Mobile: tap the direction pad</p>
+        </section>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
